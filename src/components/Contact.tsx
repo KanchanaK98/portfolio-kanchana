@@ -50,7 +50,6 @@ export function Contact() {
           <p>Hiring, or have a project in mind? Send me a message. I am also open to freelance work.</p>
           <p className="mail"><a href={`mailto:${person.email}`}>{person.email}</a></p>
           <button type="button" className="ghost" onClick={copy}>{copied ? 'Email copied' : 'Copy email'}</button>
-          <ul className="links">{person.links.map(l => <li key={l.label}><a href={l.href}>{l.label}</a></li>)}</ul>
         </div>
         <form ref={form} name="contact" onSubmit={send} onInput={save}>
           <label htmlFor="c-name">Name</label><input id="c-name" name="name" autoComplete="name" required />

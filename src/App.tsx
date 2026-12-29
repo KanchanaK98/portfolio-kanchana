@@ -126,7 +126,15 @@ export function App() {
         </section>
         <Contact />
       </main>
-      <footer><p>{person.name}</p><a href="#top">Back to top</a></footer>
+      <footer>
+        <p>{person.name}</p>
+        <ul>
+          {person.links.map(l => (
+            <li key={l.label}><a href={l.href} aria-label={l.label} title={l.label}><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d={l.icon} /></svg></a></li>
+          ))}
+        </ul>
+        <a href="#top">Back to top</a>
+      </footer>
     </>
   )
 }
