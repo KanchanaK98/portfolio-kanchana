@@ -133,7 +133,7 @@ export function App() {
             <li key={l.label}><a href={l.href} aria-label={l.label} title={l.label}><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d={l.icon} /></svg></a></li>
           ))}
         </ul>
-        <a href="#top">Back to top</a>
+        <a href="#top" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M12 21V4M4 12l8-8 8 8" /></svg></a>
       </footer>
     </>
   )
