@@ -1,0 +1,26 @@
+{
+  "name": "kanchana-portfolio",
+  "version": "1.0.0",
+  "description": "Portfolio of Kanchana Kariyawasam",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build && vite build --ssr src/entry-server.tsx --outDir .ssr && node scripts/prerender.mjs dist",
+    "build:preview": "vite build --mode sandbox --outDir dist-sandbox && vite build --mode sandbox --ssr src/entry-server.tsx --outDir .ssr && node scripts/prerender.mjs dist-sandbox"
+  },
+  "dependencies": {
+    "@fontsource-variable/hanken-grotesk": "^6.0.1",
+    "@fontsource/abhaya-libre": "^6.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  },
+  "private": true,
+  "type": "module"
+}

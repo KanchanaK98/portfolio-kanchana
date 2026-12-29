@@ -1,0 +1,162 @@
+@import '@fontsource/abhaya-libre/latin-700.css';
+@import '@fontsource/abhaya-libre/latin-800.css';
+@import '@fontsource/abhaya-libre/sinhala-700.css';
+@import '@fontsource-variable/hanken-grotesk/wght.css';
+
+/* Colours come from the guitar photo: denim shirt, mahogany guitar, brass rosette. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fff, #0a1a2c);
+  --ink: light-dark(#0c2138, #edf4fa);
+  --mute: light-dark(#4b6076, #a8bccf);
+  --link: light-dark(#14508c, #93c7f4);
+  --rule: light-dark(#c4d3e1, #2b4560);
+  --denim: #14508c;
+  --mahogany: light-dark(#7d2b1f, #64211a);
+  --rosewood: #2f110c;
+  --brass: #e3b765;
+  --pearl: #f3ead8;
+  --gutter: max(5vw, 18px);
+  --display: 'Abhaya Libre', Georgia, serif;
+}
+:root[data-theme='light'] { color-scheme: light }
+:root[data-theme='dark'] { color-scheme: dark }
+* { box-sizing: border-box; min-width: 0 }
+[hidden] { display: none !important }
+html { scroll-behavior: smooth }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 'Hanken Grotesk Variable', system-ui, sans-serif; overflow-x: clip }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0 }
+ul, ol { list-style: none }
+h1, h2, h3 { font-family: var(--display); line-height: 1.02; text-wrap: balance }
+h2 { font-size: clamp(38px, 5vw, 60px); font-weight: 800 }
+h3 { font-size: 29px; font-weight: 700 }
+p { max-width: 62ch; text-wrap: pretty }
+a { color: var(--link); text-underline-offset: 4px; text-decoration-thickness: 1px }
+a:hover { text-decoration-thickness: 3px }
+:focus-visible { outline: 3px solid var(--brass); outline-offset: 3px }
+svg, img { display: block; max-width: 100% }
+.wrap { max-width: 1440px; margin-inline: auto; padding-inline: var(--gutter) }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px clamp(32px, 6vw, 96px) }
+.meta { color: var(--mute); margin-top: 6px }
+
+.solid, .ghost { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; font: inherit; font-weight: 650; text-decoration: none; cursor: pointer; border: 2px solid #fff }
+.solid { background: #fff; color: #0c2138 }
+.solid:hover { background: var(--pearl) }
+.ghost { background: transparent; color: #fff }
+.ghost:hover, .ghost[aria-pressed='true'] { background: #fff; color: #0c2138 }
+.solid:disabled { opacity: .6; cursor: default }
+
+/* Hero */
+.hero { background: linear-gradient(165deg, #1b62aa, #114479 70%); color: #fff; display: flex; flex-direction: column; min-height: min(100svh, 940px); overflow: hidden }
+.hero :is(a:not(.solid, .ghost)) { color: #fff }
+nav { display: flex; gap: clamp(16px, 3vw, 36px); padding: 12px var(--gutter); max-width: 1440px; width: 100%; margin-inline: auto }
+nav a { display: flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 600 }
+nav a:hover { text-decoration: underline; text-decoration-thickness: 2px }
+nav .mark { margin-right: auto; font: 800 25px var(--display) }
+.intro { position: relative; z-index: 1; pointer-events: none; padding: clamp(16px, 4vh, 48px) var(--gutter) 0; max-width: 1440px; width: 100%; margin-inline: auto }
+.hello { font: 700 clamp(25px, 3vw, 38px)/1.3 var(--display); color: #f3d9a4 }
+h1 { font-size: clamp(50px, 9.2vw, 132px); font-weight: 800; line-height: .88; letter-spacing: -.02em; margin-left: -.03em }
+.line { font-size: clamp(19px, 1.9vw, 25px); line-height: 1.35; margin-top: 22px; max-width: 40ch }
+.now { color: #cfe2f4; margin-top: 6px }
+.intro > * { pointer-events: auto }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px }
+.note { min-height: 1.55em; margin-top: 8px }
+.guitar { width: 100%; flex: 1 0 clamp(230px, 38vh, 430px); height: clamp(230px, 38vh, 430px); touch-action: pan-y; cursor: pointer; overflow: visible }
+
+/* Work */
+.lead { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) }
+.lead svg { width: 100%; height: 100%; min-height: 340px }
+.lead > div { padding: clamp(36px, 5vw, 80px) max(5vw, 18px) clamp(36px, 5vw, 80px) clamp(24px, 5vw, 80px); align-self: center }
+.lead h3 { font-size: clamp(29px, 3vw, 40px); margin-top: 28px }
+.lead p:not(.meta) { margin-top: 16px }
+.points { margin-top: 16px; display: grid; gap: 8px; max-width: 60ch }
+.points li { padding-left: 22px; position: relative }
+.points li::before { content: ''; position: absolute; left: 0; top: .5em; width: 10px; height: 10px; border-radius: 50%; background: var(--brass) }
+.stack { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 16px; font-weight: 650; color: var(--link) }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 28px; padding-top: clamp(40px, 5vw, 72px) }
+.cards svg { width: 100%; aspect-ratio: 400 / 260; height: auto; margin-bottom: 20px }
+.cards p:not(.meta) { margin-top: 12px }
+.also { margin-top: clamp(44px, 5vw, 72px) }
+.rows { margin: 14px 0 clamp(52px, 7vw, 96px); border-top: 2px solid var(--ink) }
+.rows li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto; gap: 4px 28px; padding: 16px 0; border-bottom: 1px solid var(--rule) }
+.rows small { display: block; font-size: 15px; color: var(--mute) }
+.rows em { font-style: normal; color: var(--mute) }
+
+/* Experience */
+.experience { background: var(--mahogany); color: #fff; padding-block: clamp(52px, 7vw, 96px); --mute: #f0d3c8; --link: #fff }
+.experience > .wrap > p { margin-top: 10px }
+.board { margin-top: 32px; background: var(--rosewood) }
+.years, .neck { max-width: 1440px; margin-inline: auto }
+.years { display: grid; grid-template-columns: repeat(var(--years), 1fr); font-weight: 650; color: var(--pearl) }
+.years span { padding: 12px 0 10px 10px; border-left: 4px solid transparent }
+.neck { position: relative; padding-bottom: 26px; border-top: 4px solid var(--pearl);
+  background: repeating-linear-gradient(90deg, #aeb8c0 0 2px, #6f7a84 2px 4px, transparent 4px calc(100% / var(--years))) }
+.neck li { position: relative; height: 72px }
+.neck p { position: absolute; bottom: 24px; max-width: none; padding-inline: 12px; white-space: nowrap; line-height: 1.25; background: var(--rosewood); margin-inline: 4px }
+.neck p span { color: #f0d3c8; margin-left: 6px }
+.string { position: absolute; inset: auto 0 9px; background: #e8d3a6; box-shadow: 0 4px 0 #0006 }
+.bar { position: absolute; bottom: 2px; height: 18px; border-radius: 9px; background: var(--c) }
+.k-work { --c: var(--brass) } .k-study { --c: #8cc0ef } .k-uni { --c: var(--pearl) }
+.key { max-width: 1440px; margin-inline: auto; display: flex; flex-wrap: wrap; gap: 6px 26px; padding: 14px 12px 18px; border-top: 4px solid #4d1f17 }
+.key li { display: flex; align-items: center; gap: 9px; font-size: 15px }
+.key li::before { content: ''; width: 26px; height: 12px; border-radius: 6px; background: var(--c) }
+.three { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, 1fr); gap: 40px clamp(28px, 4vw, 64px); margin-top: clamp(36px, 5vw, 64px) }
+.plain { margin-top: 16px; display: grid; gap: 12px }
+.plain a { font-weight: 650 }
+
+/* Skills */
+.skills { padding-block: clamp(52px, 7vw, 96px) }
+.skills p { margin-top: 10px; color: var(--mute) }
+.skills dl { margin-top: 28px; border-top: 2px solid var(--ink) }
+.skills dl div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); gap: 6px 28px; padding: 18px 0; border-bottom: 1px solid var(--rule) }
+.skills dt { font: 700 25px/1.15 var(--display) }
+.skills dd { display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 19px; color: var(--mute) }
+.skills dd b { color: var(--link); font-weight: 750 }
+
+/* Education */
+.education { background: light-dark(#9cc7ee, #123a63); --mute: light-dark(#23415f, #c6dbef); padding-block: clamp(48px, 6vw, 84px) }
+.education p + p { margin-top: 16px }
+.big { font: 800 clamp(76px, 10vw, 128px)/.8 var(--display) }
+.big span { display: block; font: 650 19px/1.4 'Hanken Grotesk Variable', system-ui, sans-serif; margin-top: 10px }
+
+/* Beyond code */
+.beyond { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.beyond img { width: 100%; height: 100%; max-height: 620px; object-fit: cover; object-position: 50% 22% }
+.beyond div { align-self: center; padding: clamp(40px, 5vw, 80px) max(5vw, 18px) clamp(40px, 5vw, 80px) clamp(24px, 5vw, 80px) }
+.beyond p { margin-top: 18px; font-size: 19px }
+
+/* Contact */
+.contact { background: var(--denim); color: #fff; padding-block: clamp(52px, 7vw, 96px); --link: #fff }
+.contact h2 + p { margin-top: 14px }
+.mail { font-size: clamp(18px, 2vw, 23px); font-weight: 650; margin: 22px 0 18px; overflow-wrap: anywhere }
+.links { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 22px }
+.links a { display: flex; align-items: center; min-height: 44px }
+form { position: relative; display: grid; align-content: start; gap: 6px }
+form label { font-weight: 650; margin-top: 10px }
+form :is(input, textarea) { font: inherit; width: 100%; min-height: 48px; padding: 11px 14px; border: 0; border-radius: 0; background: #fff; color: #0c2138; resize: vertical }
+form .solid { justify-self: start; margin-top: 14px }
+form .trap { position: absolute; left: 0; top: 0; width: 1px; min-height: 1px; height: 1px; padding: 0; opacity: 0; pointer-events: none }
+footer { background: var(--rosewood); color: #fff; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 14px var(--gutter) }
+footer a { color: #fff; display: flex; align-items: center; min-height: 44px }
+
+@media (max-width: 1000px) { .three { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) } .three > :first-child { grid-column: 1 / -1 } }
+@media (max-width: 820px) {
+  .cards, .lead, .beyond, .two { grid-template-columns: minmax(0, 1fr) }
+  .cards article { display: grid; align-content: start }
+  .lead svg { min-height: 0; aspect-ratio: 640 / 460 }
+  .lead > div, .beyond div { padding-inline: var(--gutter) }
+  .beyond img { max-height: 480px }
+  .rows li, .skills dl div { grid-template-columns: minmax(0, 1fr) }
+}
+@media (max-width: 900px) {
+  .neck li { height: 80px }
+  .neck p { font-size: 15px }
+  .neck p span { display: block; margin: 0 }
+  .neck li:nth-child(4) p { left: 27% !important }
+  .years { font-size: 14px } .years span { padding-left: 4px }
+}
+@media (max-width: 520px) {
+  nav { justify-content: space-between; gap: 8px } nav .mark { display: none }
+  .three { grid-template-columns: minmax(0, 1fr) }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }

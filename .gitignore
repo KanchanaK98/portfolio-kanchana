@@ -1,0 +1,13 @@
+node_modules
+dist
+dist-sandbox
+.ssr
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+.netlify
+.playwright-mcp
+.claude/settings.local.json
+CLAUDE.md
